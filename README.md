@@ -1,42 +1,42 @@
 # AntiPop
 
-Extension pour Chrome, Brave, Edge et les autres navigateurs Chromium. Elle bloque les liens qui quittent le site, uniquement sur l’onglet où elle est activée.
+Chromium extension (Chrome, Brave, Edge, and others) that blocks links leaving the site, only on the tab where you turn it on.
 
-Désactivée par défaut. Fermer l’onglet ou le navigateur retire l’activation.
+It is a good fit for streaming sites: most of their ads open another domain, as a popup or a new tab. AntiPop stops those without touching the rest of the browser. Off by default. Closing the tab or the browser turns it off.
 
-## Installation
+## Install
 
-1. Ouvre `chrome://extensions`, `brave://extensions` ou `edge://extensions`.
-2. Active le mode développeur.
-3. Clique sur **Charger l’extension non empaquetée** et choisis ce dossier.
+1. Open `chrome://extensions`, `brave://extensions`, or `edge://extensions`.
+2. Turn on Developer mode.
+3. Click **Load unpacked** and select this folder.
 
-Chrome 111 ou plus récent.
+Requires Chrome 111 or newer.
 
-## Utilisation
+## Use
 
-1. Ouvre le site à filtrer.
-2. Clique sur l’icône AntiPop et active l’interrupteur, ou utilise **Alt+Shift+L**.
-3. Le filtre ne concerne que cet onglet, et seulement tant que tu restes sur le même site.
+1. Open the site you want to filter.
+2. Click the AntiPop icon and switch it on, or press **Alt+Shift+L**.
+3. The filter applies to that tab only, and only while you stay on the same site.
 
-Le raccourci se change dans `chrome://extensions/shortcuts` (ou l’équivalent Brave / Edge).
+Change the shortcut at `chrome://extensions/shortcuts` (or the Brave / Edge equivalent).
 
-Quand un lien est bloqué, un compteur apparaît sur l’icône et une pastille propose **Ouvrir quand même** pendant quelques secondes. Échap ferme la pastille. Le compteur repart à zéro à chaque chargement de page.
+A blocked link increments a badge on the icon and shows a short toast with **Open anyway**. Escape dismisses the toast. The badge resets on each page load.
 
-Les pages internes du navigateur (`chrome://`, `brave://`, `edge://`, fichiers locaux) ne peuvent pas être filtrées.
+Browser pages (`chrome://`, `brave://`, `edge://`) and local files cannot be filtered.
 
-## Ce qui passe, ce qui est bloqué
+## What is blocked
 
-Le « site » est le domaine enregistrable (Public Suffix List) : `docs.exemple.fr` et `www.exemple.fr` comptent comme le même site. Un lien vers `autre-site.fr` est bloqué.
+A “site” is the registrable domain (Public Suffix List). `docs.example.com` and `www.example.com` are the same site. A link to `other-site.com` is blocked.
 
-Bloqués, seulement si l’extension est active sur l’onglet :
+While AntiPop is on for the tab, it blocks:
 
-- clic, clic milieu, Ctrl/Cmd/Maj+clic, et liens `target="_blank"` vers un autre site ;
-- `window.open` vers un autre site.
+- clicks, middle-clicks, Ctrl/Cmd/Shift+clicks, and `target="_blank"` links to another site;
+- `window.open` calls to another site.
 
-Laissés passer : liens du même site, ancres, `mailto:`, et tout ce qui n’est pas `http` ou `https`.
+Same-site links, anchors, `mailto:`, and anything that is not `http` or `https` are left alone. Video ads played inside the page are not affected — only navigations and popups that leave the site.
 
-## Licence
+## License
 
-Code de l’extension : [MIT](LICENSE).
+Extension code: [MIT](LICENSE).
 
-Les données de suffixes publics dans `psl-data.js` et `main-world.js` viennent de la [Public Suffix List](https://publicsuffix.org/) et restent sous [Mozilla Public License 2.0](https://mozilla.org/MPL/2.0/).
+Public suffix data in `psl-data.js` and `main-world.js` comes from the [Public Suffix List](https://publicsuffix.org/) and stays under the [Mozilla Public License 2.0](https://mozilla.org/MPL/2.0/).
